@@ -1,0 +1,23 @@
+apiVersion: tekton.dev/v1beta1
+kind: TaskRun
+metadata:
+  name: build-and-push-run
+spec:
+  taskRef:
+    name: build-and-push-kaniko
+  params:
+    - name: REPO_URL
+      value: "https://github.com/Rudra-QA/tekton-argocd-demo.git"
+    - name: IMAGE
+      value: "docker.io/rudrach10/node-tekton-demo:latest"
+  workspaces:
+    - name: source
+      emptyDir: {}
+  podTemplate:
+    volumes:
+      - name: kaniko-secret
+        secret:
+          secretName: regcred
+  # Optional: run under a service account if you have one
+  # serviceAccountName: pipeline
+
